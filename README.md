@@ -1,8 +1,6 @@
 1.Introduce
 
-	SDPAPI, 
-
-	Its function mainly includes three aspects: 
+	SDPAPI, Its function mainly includes three aspects: 
 		1). P-API and C-API identification 
 		2). P-API and C-API correlation 
 		3). SDP-L1 and SDP-L2 generation
