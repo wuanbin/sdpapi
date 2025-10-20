@@ -22,14 +22,14 @@
 	2). py file, by calling the codeql file to achieve data flow tracking and analysis, the core is three files. 
 		parse_backend.py : Parse back-end code and identify P-API and C-API 
 		parse_front.py : Parse front-end code and associate P-API and C-API 
-		msg_create.py : MSG intervals for generating C-API 
+		sdp.py : SDP-L1 and SDP-L2 generation
 	3). sqlparse folder, jar for parsing SQL statements
 		
 5.Configuration Before Running, Take blog project (https://github.com/MQPearth/Blog) as an example.
 
 	1).parse_backend.py configuration
 	
-		1.1 remove_uri method add all APIs that do not need to be scanned, such as login, exit, administrator rights APIs. 
+		1.1 remove_uri method add all APIs that do not need to be scanned, such as login, exit APIs. 
 		1.2 The get_table_relation_key method configures the primary and foreign key relationships between tables, such as:'blog_tag, blog_id':'blog, blog_id', the blog_id foreign key representing the blog_tag table maps to the blog_id primary key of the blog table. 
 		1.3 The get_table_for_key method configures the foreign keys of each table, for example: 'blog': ['user_id'], which represents the user_id in the blog table is a foreign key.
 		1.4 The get_table_key method configures the primary and foreign keys of each table, such as: 'blog': ['blog_id', 'user_id'], representing the blog_id and user_id in the blog table as the primary and foreign keys. 
@@ -102,4 +102,4 @@
  
 	2). Run parse_front.py to wait for the results, and finally output front_result.txt, including the relationship between APIs in each page. 
  
-	3). Run msg_create.py to wait for the results, and finally output sql.txt, including MSG intervals of each C-API.
+	3). Run sdp.py to wait for the results, and finally output sdp.txt.
